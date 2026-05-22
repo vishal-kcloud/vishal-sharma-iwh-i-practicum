@@ -50,41 +50,6 @@ app.get('/', async (req, res) => {
         
     } catch (error) {
         console.error('Error:', error.response?.data?.message || error.message);
-        
-        // Display the error and show what we tried
-        res.send(`
-            <html>
-                <head><title>Debug Info</title></head>
-                <body style="font-family: monospace; padding: 20px;">
-                    <h1 style="color: #ff7a59;">Debug Information</h1>
-                    <h3>Error:</h3>
-                    <pre>${error.response?.data?.message || error.message}</pre>
-                    
-                    <h3>Status Code:</h3>
-                    <pre>${error.response?.status || 'No status'}</pre>
-                    
-                    <h3>Permissions you have:</h3>
-                    <ul>
-                        <li>✓ crm.objects.custom.read</li>
-                        <li>✓ crm.objects.custom.write</li>
-                        <li>✓ crm.schemas.custom.read</li>
-                    </ul>
-                    
-                    <h3>Try these steps:</h3>
-                    <ol>
-                        <li>Go to HubSpot Settings → Data Management → Custom Objects</li>
-                        <li>Click on your custom object</li>
-                        <li>Look at the URL for the object type ID</li>
-                        <li>Update the objectId in index.js with that ID</li>
-                    </ol>
-                    
-                    <p><strong>Current objectId trying:</strong> pets, 245091127, 2-245091127, p/245091127</p>
-                    
-                    <hr>
-                    <a href="/update-cobj">Go to Form</a>
-                </body>
-            </html>
-        `);
     }
 });
 
