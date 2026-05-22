@@ -1,0 +1,36 @@
+html
+    head
+        title= title
+        style.
+            body { font-family: Arial, sans-serif; margin: 40px; }
+            h1 { color: #ff7a59; }
+            a { color: #ff7a59; text-decoration: none; }
+            form { margin-top: 20px; background: #f9f9f9; padding: 20px; border-radius: 8px; max-width: 500px; }
+            label { display: inline-block; width: 120px; margin-bottom: 10px; font-weight: bold; }
+            input, select { padding: 8px; margin-bottom: 15px; width: 250px; border: 1px solid #ccc; border-radius: 4px; }
+            button { background: #ff7a59; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+            button:hover { background: #e66a4a; }
+            div { margin-bottom: 15px; }
+    body
+        h1= title
+        a(href="/") ← Return to the homepage
+        
+        form(action="/update-cobj", method="POST")
+            div
+                label Name:
+                input(type="text", name="name", placeholder="Enter name", required)
+            
+            div
+                label Type:
+                input(type="text", name="type", placeholder="Enter type", required)
+            
+            div
+                label Category:
+                select(name="category", required)
+                    option(value="") -- Select Category --
+                    option(value="Small Pet") Small Pet (under 10 lbs)
+                    option(value="Medium Pet") Medium Pet (10-50 lbs)
+                    option(value="Large Pet") Large Pet (50+ lbs)
+            
+            div
+                button(type="submit") Create Record
